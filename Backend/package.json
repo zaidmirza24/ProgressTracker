@@ -12,7 +12,8 @@
     "test:coverage": "vitest run --coverage",
     "test:perf": "vitest run --config vitest.perf.config.js",
     "dedupe:daily": "node scripts/dedupeDailyTasks.js",
-    "dedupe:daily:apply": "node scripts/dedupeDailyTasks.js --apply"
+    "dedupe:daily:apply": "node scripts/dedupeDailyTasks.js --apply",
+    "create:super-admin": "node scripts/createSuperAdmin.js"
   },
   "keywords": [],
   "author": "",
