@@ -12,6 +12,7 @@ import dailyWorkLogRoutes from "./routes/dailyWorkLogRoutes.js"
 import calendarRoutes from "./routes/calendarRoutes.js"
 import globalErrorHandler from "./middleware/errorMiddleware.js"
 import AppError from "./utils/appError.js"
+import { resolveTrustProxy } from "./config/trustProxy.js"
 
 // The Express application, with no server socket and no database connection of its own.
 //
@@ -40,6 +41,10 @@ if (!process.env.JWT_SECRET && process.env.NODE_ENV !== "test") {
 }
 
 const app = express()
+
+// Must be set before any middleware that reads req.ip (the login rate limiter).
+// See config/trustProxy.js for why this is a hop count and never `true`.
+app.set("trust proxy", resolveTrustProxy())
 
 const allowedOrigins = [
   "http://localhost:5173",
